@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Erdos1069Challenge",
+  "solution_module": "Erdos1069Solution",
+  "theorem_names": [
+    "Erdos1069.erdos_1069"
+  ],
+  "definition_names": [
+    "EuclideanGeometry.IsLine",
+    "Erdos1069.richLines"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

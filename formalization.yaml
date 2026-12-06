@@ -1,0 +1,168 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1069: the number of k-rich lines (Szemerédi–Trotter)"
+  description: >-
+    A Lean 4 / Mathlib proof of Erdős Problem 1069 as stated in google-deepmind/formal-conjectures
+    (Erdos1069.erdos_1069): there is an absolute constant C > 0 such that for every finite set s
+    of n points of the Euclidean plane and every k with 2 ≤ k ≤ √n, the number of lines
+    containing at least k points of s is at most C n² / k³. The proof goes through the
+    Szemerédi–Trotter incidence bound, which is proved here for points and lines of
+    EuclideanSpace ℝ (Fin 2) by Székely's crossing-number argument: a sweep proves that a
+    crossing-free straight-line drawing has at most 3|V| edges, random vertex sampling turns this
+    into the crossing lemma |E|³ ≤ 64 |V|² cr(G) for |E| ≥ 4|V| (for drawings by continuous arcs),
+    and the incidence graph of m points and n lines, drawn with straight segments, has at most n²
+    crossings. Lines are affine subspaces with one-dimensional direction (IsLine, as in
+    formal-conjectures); the Solution shows that for k ≥ 2 the k-rich lines are the lines through
+    two points of the set that contain at least k of its points, the form in which the bound is
+    proved. Mathlib does not contain these results.
+  authors:
+    - "Vlad George Iftode"
+  license: "CC-BY-NC-4.0"
+  responsible_maintainers:
+    - "Vlad George Iftode"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05C10"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Extremal problems in discrete geometry"
+    authors:
+      - "E. Szemerédi"
+      - "W. T. Trotter"
+    id: "doi:10.1007/BF02579194"
+    type: "paper"
+    location: "Combinatorica 3 (1983), 381–392"
+    relationship: "formalizes"
+    note: >-
+      The incidence bound and the bound on the number of k-rich lines. The formalized proof is
+      Székely's, not the original one; the article's authors were not involved.
+    license: "all rights reserved"
+    author_endorsement: "not-contacted"
+  - title: "Crossing numbers and hard Erdős problems in discrete geometry"
+    authors:
+      - "L. A. Székely"
+    id: "doi:10.1017/S0963548397002976"
+    type: "paper"
+    location: "Combinatorics, Probability and Computing 6 (1997), 353–358"
+    relationship: "adapts"
+    note: >-
+      The derivation of the incidence bound from the crossing lemma. The crossing lemma is proved
+      by random vertex sampling, with expectations as exact weighted sums over vertex subsets.
+    license: "all rights reserved"
+    author_endorsement: "n/a"
+  - title: "Erdős Problems, Problem #1069"
+    authors:
+      - "T. F. Bloom"
+    type: "website"
+    location: "https://www.erdosproblems.com/1069"
+    relationship: "background"
+    note: "The problem, attributed to Erdős, Croft and Purdy, and its solution by Szemerédi and Trotter."
+    license: "n/a"
+    author_endorsement: "n/a"
+  - title: "formal-conjectures, FormalConjectures/ErdosProblems/1069.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    type: "code"
+    location: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "formalizes"
+    note: >-
+      The Challenge copies the statement erdos_1069 with the definitions richLines and IsLine
+      (Apache-2.0); the module docstring and the notation ℝ² are adapted. The attribute-based
+      annotations of that repository are omitted.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+  - title: "atlas-lean, WantedExt/Geometry/RichLinesSzemerediTrotterErdosProblem1069Wanted.lean"
+    authors:
+      - "Meta Platforms, Inc. and affiliates"
+    type: "code"
+    location: "https://github.com/facebookresearch/atlas-lean"
+    relationship: "adapts"
+    note: >-
+      The definitions richLines and richLinesBound and the statement richLinesBound_holds, proved
+      here; the same modules are proposed to that repository as a contribution.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+  - title: "autoformbench, crossing-number challenge"
+    authors:
+      - "Meta Platforms, Inc. and affiliates"
+    type: "code"
+    location: "https://github.com/facebookresearch/autoformbench"
+    relationship: "adapts"
+    note: >-
+      The 24 fields of structure GraphDrawing (MathlibExt/Geometry/SzemerediTrotter/Drawing.lean)
+      are the fields of the benchmark's drawing structure, for which the crossing lemma proof was
+      first written; the rest of the file and of the repository is new. This is the reason for the
+      repository licence.
+    license: "CC-BY-NC-4.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-10-07-000004"
+    relationship: "related"
+    note: "A Szemerédi–Trotter bound over fields, by another author; this entry is for the real plane and the rich-lines problem."
+
+status:
+  scope: >-
+    The rich-lines bound of Erdős Problem 1069 for finite subsets of EuclideanSpace ℝ (Fin 2), and
+    on the way the Szemerédi–Trotter bound for points and lines of that plane
+    (MathlibExt.Geometry.SzemerediTrotter.szemerediTrotter) and the crossing lemma for drawings by
+    continuous arcs (MathlibExt.Geometry.SzemerediTrotter.CrossingLemma). Only
+    Erdos1069.erdos_1069 is audited; the other results are not part of the Challenge. The bound
+    for k ≤ 1 (infinitely many rich lines) and the lower-bound constructions listed on the
+    problem's page are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic); several models, per-session model not recorded"]
+      framework: "Claude Code (Anthropic), in the SLIME multi-agent environment"
+      tool_setup: >-
+        All proofs and the Palomar packaging were written by Claude agents and checked with Lean
+        (Lean v4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842), including #print axioms
+        and a compile of the Solution against the Challenge by Comparator through the Palomar
+        mechanical preflight.
+      cost:
+        wall_time: "about four days across sessions"
+        spend_usd: "subscription-based"
+        hardware: "local machine and GitHub Actions"
+      prompting_notes: "Natural-language goals from the maintainer; the agents chose the proof route."
+  spend_usd: "subscription-based"
+  notes: >-
+    The problem was chosen by the maintainer's agents because its statement was open in the
+    formal-conjectures repository; the Lean proofs are AI-generated and mechanically verified: no
+    sorry, axioms limited to propext, Classical.choice and Quot.sound.
+
+fidelity:
+  divergences: >-
+    (a) The Challenge is the formal-conjectures statement; the Solution proves it by showing that,
+    for k ≥ 2, its set of k-rich lines (IsLine lines with at least k points of the set) equals the
+    set of lines line[ℝ, p, q] through two distinct points of the set with at least k points,
+    which is the form of the bound proved in the module chain. (b) Szemerédi and Trotter's own
+    argument is not formalized; the proof is Székely's crossing-number argument. (c) The constant
+    is existential and absolute, as in the source statement.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude agents of the SLIME environment, acting for the maintainer"
+  notes: >-
+    The Challenge was compared with the formal-conjectures file; the proof modules were reviewed
+    by Claude agents as part of a proposed contribution to atlas-lean. No independent human
+    review has been performed. The results are classical; no mathematical novelty is claimed.
+
+alignment:
+  namespace: "Erdos1069"
+  statements:
+    - {source: "Erdős Problem 1069: the number of k-rich lines of n points is ≪ n²/k³ for 2 ≤ k ≤ √n", lean: "Erdos1069.erdos_1069", module: "Erdos1069Challenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community; the Formal Conjectures project; Meta's atlas-lean.

@@ -1,0 +1,26 @@
+name = "erdos1069"
+version = "0.1.0"
+defaultTargets = ["MathlibExt", "Erdos1069Challenge", "Erdos1069Solution"]
+requiresModuleSystem = true
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "MathlibExt"
+globs = ["MathlibExt.+"]
+
+[[lean_lib]]
+name = "Erdos1069Challenge"
+roots = ["Erdos1069Challenge"]
+
+[[lean_lib]]
+name = "Erdos1069Solution"
+roots = ["Erdos1069Solution"]
