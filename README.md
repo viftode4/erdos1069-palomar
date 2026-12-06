@@ -18,12 +18,19 @@ definitions of `google-deepmind/formal-conjectures` (`Erdos1069.erdos_1069`, wit
 1. `MathlibExt/Geometry/SzemerediTrotter/PlanarSweep.lean`: a set of straight edges between finitely
    many points that meet only at common vertices has at most `3|V|` edges (a left-to-right sweep,
    after a shear that gives the vertices distinct abscissae).
-2. `…/Drawing.lean`, `…/CrossingSampling.lean`, `…/CrossingLemma.lean`: the crossing lemma
-   `|E|³ ≤ 64 |V|² cr(G)` for `|E| ≥ 4|V|`, by random vertex sampling (Székely's proof), for
-   drawings of graphs by continuous arcs in the plane.
+2. `…/Drawing.lean`, `…/CrossingSampling.lean`, `…/CrossingLemma.lean`: for a drawing `D` of a graph
+   by continuous arcs, with `|E| ≥ 4|V|`, the bound `|E|³ ≤ 64 |V|² · (number of crossings of D)`
+   (`CrossingDeletion.cubic_bound`, by random vertex sampling, Székely's proof). It takes two
+   hypotheses on `D`: crossings occur only between edges with no common endpoint, and every
+   crossing-free set of edges supported on a vertex set `t` has at most `3|t|` edges. The bound
+   `|E|³ ≤ 64 |V|² cr(G)` for the crossing number `cr(G)` over all drawings is only stated, as
+   `CrossingDeletion.crossingNumber_bound_of_normalization`, conditional on a normalization of
+   arbitrary drawings and on the planar edge bound for arbitrary arcs; neither is proved here and
+   the Challenge's proof does not use that statement.
 3. `…/IncidenceCounting.lean`, `…/PlaneIncidenceDrawing.lean`, `…/IncidenceBound.lean` and
    `MathlibExt/Geometry/SzemerediTrotter.lean`: the incidence graph of `m` points and `n` lines
-   drawn with straight segments has at most `n²` crossings, which gives the Szemerédi–Trotter bound
+   drawn with straight segments satisfies both hypotheses of step 2 (the planar edge bound is
+   step 1) and has at most `n²` crossings, which gives the Szemerédi–Trotter bound
    `C (m^(2/3) n^(2/3) + m + n)` for points and lines of `EuclideanSpace ℝ (Fin 2)`.
 4. `MathlibExt/Geometry/RichLinesSzemerediTrotterErdosProblem1069.lean`: from the incidence bound,
    the number of `k`-rich lines through two points of the set is `O(n² / k³)`.

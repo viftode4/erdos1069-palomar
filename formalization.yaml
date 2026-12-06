@@ -9,11 +9,17 @@ project:
     of n points of the Euclidean plane and every k with 2 ≤ k ≤ √n, the number of lines
     containing at least k points of s is at most C n² / k³. The proof goes through the
     Szemerédi–Trotter incidence bound, which is proved here for points and lines of
-    EuclideanSpace ℝ (Fin 2) by Székely's crossing-number argument: a sweep proves that a
-    crossing-free straight-line drawing has at most 3|V| edges, random vertex sampling turns this
-    into the crossing lemma |E|³ ≤ 64 |V|² cr(G) for |E| ≥ 4|V| (for drawings by continuous arcs),
-    and the incidence graph of m points and n lines, drawn with straight segments, has at most n²
-    crossings. Lines are affine subspaces with one-dimensional direction (IsLine, as in
+    EuclideanSpace ℝ (Fin 2) by Székely's crossing-number argument, used for one drawing only:
+    a sweep proves that a crossing-free set of straight edges has at most 3|V| edges; random
+    vertex sampling turns an edge bound of that kind into the cubic bound |E|³ ≤ 64 |V|² (number
+    of crossings of the drawing) for a drawing D of a graph, under two hypotheses on D (crossings
+    only between edges without a common endpoint, and at most 3|t| edges in every crossing-free
+    set of edges supported on a vertex set t); and the incidence graph of m points and n lines,
+    drawn with straight segments, satisfies both hypotheses and has at most n² crossings. The
+    crossing-number bound for every drawing of a graph is not proved here: it is stated as
+    CrossingDeletion.crossingNumber_bound_of_normalization, conditional on a normalization of
+    arbitrary drawings and on the planar edge bound for arbitrary arcs, and the proof of the
+    Challenge does not use it. Lines are affine subspaces with one-dimensional direction (IsLine, as in
     formal-conjectures); the Solution shows that for k ≥ 2 the k-rich lines are the lines through
     two points of the set that contain at least k of its points, the form in which the bound is
     proved. Mathlib does not contain these results.
@@ -52,8 +58,9 @@ sources:
     location: "Combinatorics, Probability and Computing 6 (1997), 353–358"
     relationship: "adapts"
     note: >-
-      The derivation of the incidence bound from the crossing lemma. The crossing lemma is proved
-      by random vertex sampling, with expectations as exact weighted sums over vertex subsets.
+      The derivation of the incidence bound from the crossing lemma. The cubic crossing bound for a
+      drawing is proved by random vertex sampling, with expectations as exact weighted sums over
+      vertex subsets; here it is applied to one straight-line drawing.
     license: "all rights reserved"
     author_endorsement: "n/a"
   - title: "Erdős Problems, Problem #1069"
@@ -111,8 +118,11 @@ status:
   scope: >-
     The rich-lines bound of Erdős Problem 1069 for finite subsets of EuclideanSpace ℝ (Fin 2), and
     on the way the Szemerédi–Trotter bound for points and lines of that plane
-    (MathlibExt.Geometry.SzemerediTrotter.szemerediTrotter) and the crossing lemma for drawings by
-    continuous arcs (MathlibExt.Geometry.SzemerediTrotter.CrossingLemma). Only
+    (MathlibExt.Geometry.SzemerediTrotter.szemerediTrotter) and the cubic bound for a drawing
+    that satisfies the two hypotheses above (CrossingDeletion.cubic_bound), applied to the
+    straight-line incidence drawing. The crossing-number inequality for arbitrary drawings
+    (CrossingDeletion.crossingNumber_bound_of_normalization) is a conditional statement here: its
+    normalization and planar-edge-bound hypotheses are not proved for arcs. Only
     Erdos1069.erdos_1069 is audited; the other results are not part of the Challenge. The bound
     for k ≤ 1 (infinitely many rich lines) and the lower-bound constructions listed on the
     problem's page are not formalized.
