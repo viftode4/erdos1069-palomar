@@ -6,10 +6,11 @@ Authors: SLIME agents (Claude), directed by Vlad George Iftode
 
 module
 
-public import Mathlib.Basic.Real.ENatENNReal
 public import MathlibExt.Geometry.SzemerediTrotter.Drawing
-import Mathlib.Algebra.Order.Floor.Extended
-import MathlibExt.Geometry.SzemerediTrotter.CrossingSampling
+public import MathlibExt.Geometry.SzemerediTrotter.CrossingSampling
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib
 
 /-!
 # The cubic crossing bound for graph drawings

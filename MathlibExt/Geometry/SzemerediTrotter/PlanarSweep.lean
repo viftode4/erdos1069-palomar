@@ -6,13 +6,9 @@ Authors: SLIME agents (Claude), directed by Vlad George Iftode
 
 module
 
-public import Mathlib.Analysis.Convex.Segment
-public import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Analysis.Normed.Order.Lattice
-import Mathlib.RingTheory.WittVector.IsPoly
-import Mathlib.Tactic.Bound
-import Mathlib.Tactic.Monotonicity.Lemmas
-import Mathlib.Tactic.ReduceModChar
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib
 
 /-!
 # Sparse edge bound for crossing-free straight-line drawings, by a sweep

@@ -6,16 +6,14 @@ Authors: SLIME agents (Claude), directed by Vlad George Iftode
 
 module
 
+public import MathlibExt.Geometry.SzemerediTrotter.PlanarSweep
 public import MathlibExt.Geometry.SzemerediTrotter.CrossingLemma
 public import MathlibExt.Geometry.SzemerediTrotter.PlaneIncidenceDrawing
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.RingTheory.WittVector.IsPoly
-import Mathlib.Tactic.Basify
-import Mathlib.Tactic.ENatToNat
-import Mathlib.Tactic.Monotonicity.Lemmas
-import Mathlib.Tactic.ReduceModChar
-import Mathlib.Topology.Sheaves.Presheaf
-import MathlibExt.Geometry.SzemerediTrotter.PlanarSweep
+public import MathlibExt.Geometry.SzemerediTrotter.Drawing
+public import MathlibExt.Geometry.SzemerediTrotter.IncidenceCounting
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib
 
 /-!
 # The Szemerédi–Trotter incidence bound

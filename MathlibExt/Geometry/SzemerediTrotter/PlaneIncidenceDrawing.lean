@@ -8,13 +8,9 @@ module
 
 public import MathlibExt.Geometry.SzemerediTrotter.Drawing
 public import MathlibExt.Geometry.SzemerediTrotter.IncidenceCounting
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.RingTheory.PiTensorProduct
-import Mathlib.RingTheory.WittVector.IsPoly
-import Mathlib.Tactic.Basify
-import Mathlib.Tactic.Monotonicity.Lemmas
-import Mathlib.Tactic.ReduceModChar
-import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib
 
 /-!
 # The straight-line drawing of the incidence graph in the plane

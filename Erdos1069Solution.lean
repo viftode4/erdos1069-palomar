@@ -66,7 +66,7 @@ theorem richLines_eq (s : Finset ℝ²) {k : ℕ} (hk : 2 ≤ k) :
   ext L
   simp only [richLines,
     MathlibExt.Geometry.RichLinesSzemerediTrotterErdosProblem1069Wanted.richLines,
-    Set.mem_setOf_eq]
+    Set.mem_ofPred_eq]
   constructor
   · rintro ⟨hL, hcard⟩
     refine ⟨?_, hcard⟩
