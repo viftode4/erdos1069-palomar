@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Vlad George Iftode. All rights reserved.
 Released under the CC BY-NC 4.0 license as described in the file LICENSE.
-Authors: SLIME agents (Claude), directed by Vlad George Iftode
+Authors: SLIME, directed by Vlad George Iftode
 
 The 24 fields of `structure GraphDrawing` are the fields of the drawing structure of the
 crossing-number challenge in facebookresearch/autoformbench (CC BY-NC 4.0), for which this proof was

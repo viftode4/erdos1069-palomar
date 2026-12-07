@@ -1,8 +1,7 @@
 # Erdős Problem 1069 and the Szemerédi–Trotter theorem in Lean 4
 
 Maintainer: **Vlad George Iftode** (<https://github.com/viftode4>). The proofs were written by
-Claude agents (Anthropic) working in the SLIME environment, directed by the maintainer, and checked
-by Lean. Licence: CC BY-NC 4.0 (see `LICENSE` and `NOTICE.md`).
+SLIME, directed by the maintainer, and checked by Lean. Licence: CC BY-NC 4.0 (see `LICENSE` and `NOTICE.md`).
 
 **Theorem ([Erdős Problem 1069](https://www.erdosproblems.com/1069); Szemerédi and Trotter 1983).**
 There is an absolute constant `C > 0` such that for every set `s` of `n` points of the plane and

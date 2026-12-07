@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Vlad George Iftode. All rights reserved.
 Released under the CC BY-NC 4.0 license as described in the file LICENSE.
-Authors: SLIME agents (Claude), directed by Vlad George Iftode
+Authors: SLIME, directed by Vlad George Iftode
 
 The lemmas `isLine_pair` and `line_pair_eq` follow the helper lemmas of the same name in
 `FormalConjectures/ErdosProblems/211.lean` of google-deepmind/formal-conjectures
